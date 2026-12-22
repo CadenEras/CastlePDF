@@ -35,7 +35,7 @@ tournent sur les trois OS, en x86_64 et en ARM64 : Linux et Windows sur les deux
 macOS sur ARM64 (`macos-latest`) et Intel (`macos-15-intel`).
 npm, un `package-lock.json` dans `apps/desktop`, sans workspace npm racine ; workspace
 Cargo racine avec `apps/desktop/src-tauri` comme membre. Prérequis : rustup (la version
-vient de `rust-toolchain.toml`), Node 24, dépendances système Tauri (WebKitGTK sous Linux).
+vient de `rust-toolchain.toml`), Node 26, dépendances système Tauri (WebKitGTK sous Linux).
 `cargo test --workspace` construit aussi `pdf-worker`, utilisé par les tests du shell.
 
 ```sh

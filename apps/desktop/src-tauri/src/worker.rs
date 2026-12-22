@@ -1423,13 +1423,20 @@ mod tests {
 
     const TIMEOUT: Duration = Duration::from_secs(10);
 
-    /// `cargo test --workspace` builds `pdf-worker` into the same target dir.
+    /// `cargo test --workspace` builds `pdf-worker` into the profile directory
+    /// (`target/debug`). The test binary sits below it, at a depth that depends
+    /// on Cargo's build-dir layout (`deps/` up to Rust 1.99, `build/<package>/
+    /// <hash>/out/` since 1.100): the nearest ancestor that holds the worker.
     fn test_worker_path() -> PathBuf {
         let exe = std::env::current_exe().unwrap();
-        let dir = exe.parent().and_then(Path::parent).unwrap();
-        let path = dir.join(format!("pdf-worker{}", std::env::consts::EXE_SUFFIX));
-        assert!(path.exists(), "build pdf-worker first: {}", path.display());
-        path
+        let name = format!("pdf-worker{}", std::env::consts::EXE_SUFFIX);
+        let path = exe
+            .ancestors()
+            .skip(1)
+            .take(6)
+            .map(|dir| dir.join(&name))
+            .find(|path| path.is_file());
+        path.unwrap_or_else(|| panic!("build pdf-worker first, above {}", exe.display()))
     }
 
     fn fixture(name: &str) -> PathBuf {

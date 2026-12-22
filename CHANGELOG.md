@@ -110,6 +110,24 @@ Versions selon [SemVer](https://semver.org/) ; règles propres à `0.x` dans
   balayage de réparation (ADR-0004) ; le lecteur strict (ADR-0002), qui vérifie nos propres
   fichiers, refuse toujours. Test de non-régression synthétique, sans le document signalé.
 
+### Sécurité
+
+- Dépendances Rust mises à jour pour les avis RustSec relevés par le workflow `advisories`
+  (en échec depuis le 2026-11-23) : `serde_json` 1.0.157 (RUSTSEC-2026-0649, -0650, -0659),
+  `url` 2.5.9 (RUSTSEC-2026-0592), `cookie` 0.18.4 (RUSTSEC-2026-0594), et `serde` 1.0.230,
+  `pin-project-lite` 0.2.19 à la place de versions retirées de crates.io. `cargo deny check`
+  passe (avis, interdictions, licences, sources).
+- Outils de développement du frontend mis à jour pour les avis npm (aucun ne touchait les
+  dépendances livrées) : Vite 8.4.5 (serveur de développement exposé au réseau), ESLint 10.17.0,
+  `typescript-eslint` 8.77.0, et `cross-spawn`, `parse5`, `minimatch` en dépendances
+  indirectes ; `npm audit` ne trouve plus rien.
+
+### Modifié
+
+- Toolchains : Rust 1.100.1 (MSRV 1.100) et Node 26.15.1 en CI (`engines` ≥ 26,
+  `@types/node` 26), ADR-0001 amendé. Les tests du shell cherchent `pdf-worker` dans le
+  dossier parent le plus proche, Cargo 1.100 rangeant les exécutables de test plus bas.
+
 ## [0.1.0-alpha.5] — 2026-11-16
 
 Préversion intermédiaire après la fin de P3 : le rendu de la couleur et des dégradés. Les tracés

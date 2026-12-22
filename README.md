@@ -5,12 +5,12 @@
 [![desktop](https://img.shields.io/github/actions/workflow/status/CadenEras/CastlePDF/desktop.yml?branch=main&label=desktop)](https://github.com/CadenEras/CastlePDF/actions/workflows/desktop.yml)
 [![agent-config](https://img.shields.io/github/actions/workflow/status/CadenEras/CastlePDF/agent-config.yml?branch=main&label=agent-config)](https://github.com/CadenEras/CastlePDF/actions/workflows/agent-config.yml)
 
-[![Rust](https://img.shields.io/badge/Rust-1.99.1-B7410E?logo=rust&logoColor=white)](rust-toolchain.toml)
-[![Node.js](https://img.shields.io/badge/Node.js-24.16.0-5FA04E?logo=nodedotjs&logoColor=white)](.github/workflows/desktop.yml)
+[![Rust](https://img.shields.io/badge/Rust-1.100.1-B7410E?logo=rust&logoColor=white)](rust-toolchain.toml)
+[![Node.js](https://img.shields.io/badge/Node.js-26.15.1-5FA04E?logo=nodedotjs&logoColor=white)](.github/workflows/desktop.yml)
 [![Tauri](https://img.shields.io/badge/Tauri-2.12-24C8D8?logo=tauri&logoColor=white)](apps/desktop/src-tauri/Cargo.toml)
 [![React](https://img.shields.io/badge/React-19.3.1-087EA4?logo=react&logoColor=white)](apps/desktop/package.json)
 [![TypeScript](https://img.shields.io/badge/TypeScript-6.0.3-3178C6?logo=typescript&logoColor=white)](apps/desktop/package.json)
-[![Vite](https://img.shields.io/badge/Vite-8.3.6-646CFF?logo=vite&logoColor=white)](apps/desktop/package.json)
+[![Vite](https://img.shields.io/badge/Vite-8.4.5-646CFF?logo=vite&logoColor=white)](apps/desktop/package.json)
 [![Plateformes](https://img.shields.io/badge/plateformes-Windows%20%7C%20macOS%20%7C%20Linux-informational)](docs/adr/0001-p0-foundations.md)
 [![Licence](https://img.shields.io/badge/licence-Apache--2.0%20OR%20MIT-blue)](#licence)
 

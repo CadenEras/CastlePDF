@@ -94,7 +94,7 @@ sudo apt-get install -y build-essential pkg-config curl libwebkit2gtk-4.1-dev li
   libayatana-appindicator3-dev librsvg2-dev
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --default-toolchain none
 . "$HOME/.cargo/env"
-# Node 24 : via nvm ou le paquet officiel ; vérifier `node --version`.
+# Node 26 : via nvm ou le paquet officiel ; vérifier `node --version`.
 git clone https://github.com/CadenEras/CastlePDF.git && cd CastlePDF
 rustup toolchain install   # version de rust-toolchain.toml
 npm --prefix apps/desktop ci
